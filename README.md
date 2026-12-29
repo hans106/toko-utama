@@ -1,23 +1,22 @@
-# Toko Utama — E-Commerce & Store Management System
+# Toko Utama — Product Catalog Website
 
-A production-deployed e-commerce and store management system built end-to-end for **Toko Utama**, a local wholesale grocery & tobacco business in Karanganyar, Indonesia. Designed to give resellers and new customers online visibility into product catalog and availability.
+A product catalog website with an admin panel, built for **Toko Utama**, my family's wholesale grocery & tobacco store in Karanganyar, Indonesia. It lets resellers and new customers see the store's products and their availability online.
 
-🔗 **Live site:** [toko-utama-production.up.railway.app](https://toko-utama-production.up.railway.app)
+> **Status:** previously deployed on Railway. The live site is currently offline, but you can run it locally with the steps below.
 
 ## Overview
 
-This is a real freelance client project, not a course assignment. It was built from scratch through a full development lifecycle: requirement gathering with the client, database design, feature development, and production deployment.
+This is a personal project, not a course assignment. My father, who runs the store, was the client. The work covered requirement gathering, database design, feature development, and deployment.
 
-The client's core need was **online visibility for reseller customers** — not a full POS/inventory system — so the product scope was intentionally kept focused: a public product catalog + an admin panel to manage it.
+The client's core need was **online visibility for reseller customers**, not a full POS/inventory system, so the product scope was intentionally kept focused: a public product catalog + an admin panel to manage it.
 
 ## Features
 
 - Public-facing product catalog (categories, availability status)
-- Admin panel with authentication (Laravel Breeze)
-- **Role-Based Access Control (RBAC)** for admin roles, separating access based on operational needs
+- Admin panel behind login (Laravel Breeze), with public registration turned off
 - Product & category CRUD, image management
-- Store settings management
-- WhatsApp integration for customer inquiries
+- Store settings (address, opening hours, WhatsApp number)
+- WhatsApp chat links for customer inquiries
 - Responsive UI for both desktop and mobile
 
 ## Tech Stack
@@ -34,27 +33,33 @@ The client's core need was **online visibility for reseller customers** — not 
 
 - Single Laravel application (Blade-rendered, no separate SPA) — chosen for simplicity and fast delivery given the client's actual needs.
 - SQLite was chosen over MySQL/Postgres to keep infrastructure lightweight for a small-scale UMKM use case.
-- Deployed to production using a custom Docker setup (Nginx + PHP-FPM via Supervisor), connected to Railway via GitHub webhook for continuous deployment.
+- Includes a custom Docker setup (Nginx + PHP-FPM via Supervisor), which was used to deploy the app to Railway.
 
 ## Database Design (ERD Summary)
 
 - `categories` — product categories
 - `products` — includes an `is_available` flag to reflect "Habis" (out of stock) state; intentionally has no price/stock columns, since inventory tracking wasn't part of the client's requirement
-- `store_settings` — store-level configuration
-- `users` — admin accounts with role-based permissions
+- `store_settings` — address, opening hours, and WhatsApp number
+- `users` — admin accounts; every logged-in user has the same access
 
 ## Local Setup
 
-\`\`\`bash
+Requires PHP 8.3+, Composer, and Node.js.
+
+```bash
 git clone https://github.com/hans106/toko-utama.git
 cd toko-utama
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
-npm install && npm run build
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
 php artisan serve
-\`\`\`
+```
+
+The seeder creates a local test account. Its login details are in `database/seeders/DatabaseSeeder.php`.
 
 ## Author
 
@@ -63,4 +68,4 @@ php artisan serve
 
 ---
 
-*This project was built as a real freelance engagement for a family-owned business, and is showcased here as part of my development portfolio.*
+*Built for my family's store and shared here as part of my portfolio.*
